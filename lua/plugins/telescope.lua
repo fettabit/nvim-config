@@ -1,14 +1,12 @@
 return {
-    'nvim-telescope/telescope.nvim',
-    dependencies = {
-	'nvim-lua/plenary.nvim',
-	'nvim-telescope/telescope-fzf-native.nvim',
+    "nvim-telescope/telescope.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    cmd = "Telescope",
+    -- listing keys here means Telescope only loads when you first press one
+    keys = {
+        { "<leader>ff", "<cmd>Telescope find_files<CR>", desc = "Find files" },
+        { "<leader>fg", "<cmd>Telescope live_grep<CR>", desc = "Search text in files" },
+        { "<leader>fb", "<cmd>Telescope buffers<CR>", desc = "Find open files" },
+        { "<leader>fh", "<cmd>Telescope help_tags<CR>", desc = "Search help" },
     },
-    config = function()
-	local builtin = require('telescope.builtin')
-	vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
-	vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
-	vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
-	vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
-    end
 }

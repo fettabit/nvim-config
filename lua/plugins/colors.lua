@@ -1,21 +1,24 @@
-local function enable_transparency()
-    vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-end
-return{
+return {
     {
-	"folke/tokyonight.nvim",
-	config = function()
-	    vim.cmd.colorscheme "tokyonight"
-	    enable_transparency()
-	end
+        "folke/tokyonight.nvim",
+        lazy = false,
+        priority = 1000, -- load before other plugins so they pick up the colors
+        config = function()
+            require("tokyonight").setup({
+                style = "night", -- try "storm" or "moon" for a softer look
+                transparent = true, -- let the WezTerm background show through
+                styles = { floats = "dark", sidebars = "dark" }, -- popups stay solid
+            })
+            vim.cmd.colorscheme("tokyonight-night")
+        end,
     },
     {
-	"nvim-lualine/lualine.nvim",
-	dependencies = {
-	    "nvim-tree/nvim-web-devicons",
-	},
-	opts = {
-	    theme = 'tokyonight',
-	}
+        -- status line at the bottom
+        "nvim-lualine/lualine.nvim",
+        event = "VeryLazy", -- just after startup
+        dependencies = { "nvim-tree/nvim-web-devicons" },
+        opts = {
+            options = { theme = "tokyonight" },
+        },
     },
 }
