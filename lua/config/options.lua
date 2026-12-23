@@ -19,11 +19,11 @@ opt.smartcase = true
 -- Display
 opt.termguicolors = true
 opt.signcolumn = "yes" -- always leave room for Git/error icons so text doesn't jump
-opt.scrolloff = 8 -- keep 8 lines visible above and below the cursor
+opt.scrolloff = 8      -- keep 8 lines visible above and below the cursor
 opt.sidescrolloff = 8
-opt.wrap = false -- turned on for Markdown/text in autocmds.lua
-opt.showmode = false -- lualine already shows the mode
-opt.laststatus = 3 -- one status line for all splits
+opt.wrap = false       -- turned on for Markdown/text in autocmds.lua
+opt.showmode = false   -- lualine already shows the mode
+opt.laststatus = 3     -- one status line for all splits
 opt.splitright = true
 opt.splitbelow = true
 
